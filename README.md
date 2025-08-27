@@ -52,8 +52,8 @@ You can easily customize:
 
 ```
 src/
-├── GaneshCard.js     # Main component logic
+├── GaneshCard.jsx   # Main component logic
 ├── GaneshCard.css    # Styling and animations
-├── App.js           # App wrapper
+├── App.jsx           # App wrapper
 └── index.js         # React entry point
 ```
