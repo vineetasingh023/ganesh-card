@@ -1,0 +1,352 @@
+/* Container for the entire component */
+.ganesh-card-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: #eeaeca;
+  background: radial-gradient(
+    circle,
+    rgba(238, 174, 202, 1) 0%,
+    rgba(148, 187, 233, 1) 100%
+  );
+  font-family: "Arial", sans-serif;
+  padding: 20px;
+}
+
+/* Initial display section */
+.initial-display {
+  text-align: center;
+  color: rgb(7, 7, 7);
+  margin-bottom: 30px;
+}
+
+.greeting-text {
+  font-size: 16.5rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(45deg, #fff, #ffd700);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.logo-section {
+  margin-bottom: 30px;
+}
+
+.ganesha-logo {
+  font-size: 4rem;
+  animation: pulse 2s infinite;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+/* Circular button */
+.circular-button {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(45deg, #ff6b35, #ff9a56);
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.circular-button:hover {
+  transform: translateY(-5px) scale(1.1);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  background: linear-gradient(45deg, #ff9a56, #ffd700);
+}
+
+.circular-button:active {
+  transform: translateY(-2px) scale(1.05);
+}
+
+.button-icon {
+  display: block;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+/* Card overlay */
+.card-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Main card */
+.ganesh-card {
+  background: linear-gradient(135deg, #fff 0%, #fef9e7 100%);
+  border-radius: 20px;
+  padding: 30px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: slideIn 0.4s ease;
+  border: 3px solid #ff9a56;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-50px) scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.ganesh-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s ease;
+}
+
+/* Close button */
+.close-button {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  background: #ff6b35;
+  color: white;
+  border: none;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.close-button:hover {
+  background: #e55a2b;
+  transform: rotate(90deg) scale(1.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Card content */
+.card-content {
+  text-align: center;
+}
+
+.ganesha-image-container {
+  position: relative;
+  margin-bottom: 25px;
+}
+
+.ganesha-image {
+  width: 200px;
+  height: 200px;
+  margin: 0 auto;
+  background-image: url("https://images.unsplash.com/photo-1567591370504-80142b28f1c1?w=600&auto=format&fit=crop&q=60");
+  background-size: cover;
+  background-position: center;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.ganesha-image::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(16, 88, 166, 0.3),
+    transparent
+  );
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%) translateY(-100%) rotate(45deg);
+  }
+  100% {
+    transform: translateX(100%) translateY(100%) rotate(45deg);
+  }
+}
+
+.ganesha-illustration {
+  font-size: 6rem;
+  z-index: 2;
+  position: relative;
+  filter: drop-shadow(0 4px 8px rgba(194, 29, 29, 0.2));
+}
+
+.ohm-sticker {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: #8a3333;
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  border: 3px solid #ff9a56;
+  animation: rotate 4s linear infinite;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Card text styling */
+.card-text {
+  color: #333;
+}
+
+.main-wish {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #ff6b35;
+  margin-bottom: 15px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.from-text {
+  font-size: 1.1rem;
+  color: #666;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+
+.mantra {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #ff9a56;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.positive-wish {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #555;
+  text-align: justify;
+  background: rgba(255, 154, 86, 0.1);
+  padding: 15px;
+  border-radius: 10px;
+  border-left: 4px solid #ff9a56;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .greeting-text {
+    font-size: 2rem;
+  }
+
+  .ganesha-logo {
+    font-size: 3rem;
+  }
+
+  .circular-button {
+    width: 70px;
+    height: 70px;
+    font-size: 1.8rem;
+  }
+
+  .ganesh-card {
+    padding: 20px;
+    margin: 10px;
+  }
+
+  .ganesha-image {
+    width: 150px;
+    height: 150px;
+  }
+
+  .ganesha-illustration {
+    font-size: 4rem;
+  }
+
+  .main-wish {
+    font-size: 1.5rem;
+  }
+}
+/* 
+.ganesh-card {
+  background: white;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  width: 350px;
+  max-width: 90%;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+} */
